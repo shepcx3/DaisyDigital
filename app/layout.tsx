@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: { default: `${brand.name} ✿ ${brand.tagline}`, template: `%s ✿ ${brand.name}` },
   description: "daisy digital: social media, content, strategy and consulting. chronically online, creatively curious and always a few scrolls ahead.",
   icons: { icon: asset("/favicon.svg") },
+  openGraph: { siteName: brand.name, title: `${brand.name} ✿ ${brand.tagline}`, description: "chronically online, creatively curious and always a few scrolls ahead.", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#7b4fd6" };

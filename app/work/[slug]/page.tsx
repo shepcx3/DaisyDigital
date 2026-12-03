@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons/Icon";
 import { BrowserWindow } from "@/components/system/BrowserWindow";
 import { Section } from "@/components/system/layout";
 import { Badge, Button, MicroLabel, Polaroid, Sticker } from "@/components/system/primitives";
-import { microcopy, work } from "@/content/site";
+import { work } from "@/content/site";
 import { asset } from "@/lib/utils";
 import s from "./case.module.css";
 
@@ -61,15 +61,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </ul>
             </section>
           ))}
-
-          <div className={s.blocks}>
-            {["the brief", "what we did", "the results"].map((h) => (
-              <section key={h} className={s.block} aria-label={h}>
-                <h2>{h}</h2>
-                <p className={s.empty}><Icon name="daisy" size={18} /> {microcopy.empty}</p>
-              </section>
-            ))}
-          </div>
         </BrowserWindow>
 
         <p className={s.next}>
