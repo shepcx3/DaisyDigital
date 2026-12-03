@@ -26,9 +26,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # base_path is "/DaisyDigital" on github.io and "" once a custom domain is set in Settings → Pages
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
         env:
-          PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           # Team corner (live statuses). Set these in repo Settings → Secrets and variables → Actions → Variables.
           # Left empty, the site still builds and shows the built-in statuses.
           NEXT_PUBLIC_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}

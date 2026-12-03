@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages serves this repo from /DaisyDigital. The deploy workflow sets
+// On github.io the site lives under /DaisyDigital; on a custom domain at "/". The deploy workflow sets
 // PAGES_BASE_PATH; locally it's empty so the dev server runs at "/".
 const basePath = process.env.PAGES_BASE_PATH ?? "";
 
