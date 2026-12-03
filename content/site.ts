@@ -9,7 +9,7 @@ export const brand = {
   tagline: "creative by nature",
   motto: "stay cute. stay current. stay on everyone's feed.",
   signoff: "love, daisy digital xo",
-  email: "hello@daisydigital.ca", // confirmed by Erica
+  email: "latenight@laylowcafe.ca", // temporary until hello@daisydigital.ca has mail set up (no MX records yet)
   instagram: "daisydigital.ca",
   // Formspree (or similar) endpoint for forms. Empty = forms fall back to opening the visitor's email app.
   formEndpoint: "",
