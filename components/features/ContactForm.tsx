@@ -78,7 +78,7 @@ export function ContactForm() {
       </div>
       <p className={s.hint}>
         {!brand.formEndpoint && <>{contact.mailtoNote} </>}
-        {contact.direct} <a href={`mailto:${brand.email}`} className={s.mail}>{brand.email}</a>
+        {contact.direct} <a href={`mailto:${brand.email}`} className={s.mail}>{contact.directLink}</a>
       </p>
       <p className={`${s.status} ${status?.ok ? s.ok : s.bad}`} role="status">{status?.text}</p>
     </form>

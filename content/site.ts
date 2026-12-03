@@ -239,7 +239,7 @@ export const careers = {
   title: "we're growing",
   intro: "think you'd bloom here? send us your resume and a little about you.",
   submit: "let's bloom",
-  sent: `almost there! email your resume to ${brand.email} 🌱`,
+  sent: "almost there! attach your resume to the email that just opened and hit send 🌱",
 };
 
 export const contact = {
@@ -250,6 +250,7 @@ export const contact = {
   // shown under the button while brand.formEndpoint is empty (the form opens the visitor's email app)
   mailtoNote: "this opens your email app with your message ready to send.",
   direct: "rather write it yourself?",
+  directLink: "email us",
   services: ["Social media", "Content", "Strategy", "Consulting", "All of the above"],
   errors: {
     name: "we need something to call you ✿",
