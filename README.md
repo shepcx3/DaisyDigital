@@ -38,14 +38,14 @@ Every push to `main` builds and publishes the site via `.github/workflows/deploy
 
 **One-time setup:** on GitHub open the repo → **Settings → Pages → Source: GitHub Actions**.
 
-The site will be at `https://shepcx3.github.io/DaisyDigital/`. If you add a custom domain later, change `PAGES_BASE_PATH` in the workflow to an empty string so links point at the domain root.
+The site is at `https://daisydigital.ca/` (custom domain set in **Settings → Pages**). The workflow reads the base path from GitHub Pages, so it builds for the domain root there and for `/DaisyDigital` if the custom domain is ever removed.
 
 ## Before launch
 
 1. **Email + forms:** set `brand.email` and `brand.formEndpoint` (e.g. a [Formspree](https://formspree.io) URL) in `content/site.ts`. Without an endpoint, forms open the visitor's email app. Resume uploads need a form service that accepts files.
 2. **Placeholders:** case study details, team moods/trends, and character art (`components/characters/Cutie.tsx`).
 3. **Photos:** pass `src` to `<Polaroid>` and the flash-photo treatment applies automatically.
-4. **Live status:** the status list reads each person's `presence` from `content/site.ts`, so it is set by hand and not live yet. Truly live statuses need a small outside service.
+4. **Live status:** built but not switched on. Follow `docs/team-corner-setup.md` (Firebase team corner at `/login/`), or set the `STATUS_SHEET_URL` variable for the Google Sheet backup. Until then the site shows the statuses in `content/site.ts`.
 5. **Team notes:** profile lines come from the owner's notes; the bits still marked `[placeholder]` in `content/site.ts` are not final.
 6. **Team corner** (`/login`): the girls sign in (Google or an emailed link) and change their status. It runs on Firebase's free plan; setup steps are in `docs/team-corner-setup.md`, rules in `firestore.rules`. Until the Firebase values are set, the site shows the statuses from `content/site.ts`.
 

@@ -1,7 +1,7 @@
-# Team corner setup (Thursday checklist)
+# Team corner setup
 
 The team corner is the private page where the girls change their status:
-**https://shepcx3.github.io/DaisyDigital/login/**
+**https://daisydigital.ca/login/**
 
 It runs on Firebase (Google's free plan). Until it's connected, the site keeps showing the
 statuses written in `content/site.ts`, so nothing breaks in the meantime.
@@ -24,8 +24,8 @@ Nobody needs to share a password with Shep.
 2. **Sign-in method** tab:
    - **Google** → Enable → pick the support email → Save.
    - **Email/Password** → Enable, and also turn on **Email link (passwordless sign-in)** → Save.
-3. **Settings** tab → **Authorized domains** → **Add domain** → `shepcx3.github.io`.
-   (Add `daisydigital.ca` too once the real domain is live.)
+3. **Settings** tab → **Authorized domains** → **Add domain** → `daisydigital.ca`.
+   Without this, sign-in fails on the live site.
 
 ## 3. Make the database
 1. Left menu: **Build → Firestore Database → Create database**.
@@ -43,6 +43,7 @@ Nobody needs to share a password with Shep.
    Admins can change everyone's status.
 4. Add a field: name `members`, type **map**, with one entry per other girl (all lowercase), e.g.
    `philie` → `philie@example.com`, `jany` → `jany@example.com`. They can only change their own.
+   Only Erica and Bri for now? Skip this field and add it when the others join.
 5. Save.
 
 (If Erica and Bri want everyone to edit only their own, put Erica and Bri in `members` as
