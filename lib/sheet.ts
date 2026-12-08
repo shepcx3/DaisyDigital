@@ -1,12 +1,14 @@
 // Backup way to run live statuses: a Google Sheet the girls edit, published to the web as CSV.
-// Set NEXT_PUBLIC_STATUS_SHEET_URL to the sheet's "Publish to web → CSV" link. Firebase wins if both are set.
+// NEXT_PUBLIC_STATUS_SHEET_URL overrides the built-in sheet below. Firebase wins if both are set.
 //
 // Sheet layout (row 1 = headings, one row per girl; extra columns are ignored):
 //   name | status light | status | mood | listening | fav trend
 import { presenceLabels, team, type Presence } from "@/content/site";
 import { clean, type LiveFields } from "./firebase";
 
-export const sheetUrl = process.env.NEXT_PUBLIC_STATUS_SHEET_URL ?? "";
+// The team's sheet ("daisy digital statuses" in Shep's Drive), shared view-only by link. This CSV link is uncached, so edits show on the next page load.
+const TEAM_SHEET = "https://docs.google.com/spreadsheets/d/1IUkyDFaFOTNby7jr-bK6AaVqkLN75lrpLdBf9P7X4No/gviz/tq?tqx=out:csv&headers=1";
+export const sheetUrl = process.env.NEXT_PUBLIC_STATUS_SHEET_URL || TEAM_SHEET;
 
 /** Minimal CSV reader: handles quoted cells, commas and line breaks inside quotes. */
 export function parseCsv(text: string): string[][] {
